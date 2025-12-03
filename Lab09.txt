@@ -1,0 +1,10 @@
+1.Diferența majoră este prezența canalului Alpha. La imaginile fără transparență, pixelii sunt opaci (R,G,B) și acoperă complet geometria din spate. La imaginile cu transparență (R,G,B,A), zonele unde Alpha < 1 permit vizualizarea fundalului,
+dar acest lucru funcționează corect în OpenGL doar dacă activăm Blending-ul (GL.Enable(EnableCap.Blend)) și setăm funcția de amestecare corectă.
+2.Practic, se pot folosi formatele BMP, PNG, JPG (JPEG), TIF sau GIF. Totuși, în contextul laboratorului, .PNG este cel mai versatil pentru că păstrează calitatea și canalul Alpha,
+în timp ce .JPG este folosit adesea pentru texturi de fundal sau obiecte solide unde transparența nu este necesară.
+3.În modul standard de texturare, culoarea definită pentru vertexurile obiectului (prin GL.Color) este înmulțită matematic cu culoarea pixelului din textură (texel).
+Dacă setezi culoarea obiectului la roșu (1, 0, 0),textura va căpăta o tentă roșie, iar zonele albe ale texturii vor deveni roșii. Dacă setezi culoarea la alb (1, 1, 1), textura se afișează în culorile ei originale.
+4.Fără Iluminare: Scena arată artificial, ca un colaj 2D suprapus, deoarece pixelii texturii sunt afișați la intensitatea lor pură (RGB-ul original),
+ignorând poziția camerei sau a surselor de lumină.
+Cu Iluminare: Scena capătă profunzime. Culorile texturii sunt modulate dinamic:devin mai închise în zonele de umbră și pot prezenta zone strălucitoare 
+(specular highlights) în funcție de material, oferind indicii vizuale despre curbura și poziția obiectului în spațiu.
